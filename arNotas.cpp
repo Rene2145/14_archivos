@@ -12,7 +12,8 @@ int main(){
     }
     string linea,codigo,nombre,mejores;
     int ciclo,cant[11]={0};
-    double nota,mayor=-1,suma[11]={0};
+    int total=0,aprobados=0,desaprobados=0;
+    double nota,mayor=-1,suma[11]={0},general=0;
     char s;
     while(getline(archivo,linea)){
         stringstream datos(linea);
@@ -28,6 +29,10 @@ int main(){
         }
         cant[ciclo]++;
         suma[ciclo]+=nota;
+        total++;
+        general+=nota;
+        if(nota>=11) aprobados++;
+        else desaprobados++;
     }
     cout<<fixed;
     cout.precision(2);
@@ -39,6 +44,11 @@ int main(){
         if(cant[i]==0) cout<<"Sin datos"<<endl;
         else cout<<"Cantidad: "<<cant[i]<<" | Promedio: "<<suma[i]/cant[i]<<endl;
     }
+
+    if(total>0) cout<<"Promedio general: "<<general/total<<endl;
+    else cout<<"Promedio general: Sin datos"<<endl;
+    cout<<"Aprobados: "<<aprobados<<endl;
+    cout<<"Desaprobados: "<<desaprobados<<endl;
     archivo.close();
     return 0;
 }
