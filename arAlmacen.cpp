@@ -12,7 +12,7 @@ int main(){
     }
     string linea,codigo,proveedor;
     int minimo,actual,pedidos=0;
-    double precio;
+    double precio,total=0;
     char s1,s2,s3;
     cout<<fixed;
     cout.precision(2);
@@ -28,9 +28,11 @@ int main(){
             cout<<" | HACER PEDIDO";
             pedidos++;
         }
+        total+=actual*precio;
         cout<<endl;
     }
     cout<<"Reposicion: "<<pedidos<<endl;
+    cout<<"Valor total: "<<total<<endl;
     archivo.close();
     return 0;
 }
