@@ -11,7 +11,7 @@ int main(){
         return 1;
     }
     string linea,codigo,proveedor;
-    int minimo,actual;
+    int minimo,actual,pedidos=0;
     double precio;
     char s1,s2,s3;
     cout<<fixed;
@@ -24,8 +24,13 @@ int main(){
         if(s1!=';' || s2!=';' || s3!=';') continue;
         getline(datos,proveedor);
         cout<<codigo<<" | "<<minimo<<" | "<<actual<<" | "<<precio<<" | "<<proveedor;
+        if(actual<minimo){
+            cout<<" | HACER PEDIDO";
+            pedidos++;
+        }
         cout<<endl;
     }
+    cout<<"Reposicion: "<<pedidos<<endl;
     archivo.close();
     return 0;
 }
